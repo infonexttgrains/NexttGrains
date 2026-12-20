@@ -3382,3 +3382,13 @@
     }
 
 }
+
+.ngAcc_profileCard > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.ngAcc_profileCard p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

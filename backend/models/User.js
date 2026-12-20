@@ -21,15 +21,30 @@ email: {
 
 phone:{
 type:String,
-required:true,
+required:false,
 unique:true,
+sparse:true,
 trim: true,
-match: /^[6-9]\d{9}$/,
+validate: {
+  validator: (v) => !v || /^[6-9]\d{9}$/.test(v),
+  message: "Invalid phone number",
+},
 },
 
 password:{
 type:String,
-required:true
+required:false
+},
+
+supabaseId: {
+  type: String,
+  index: true,
+},
+
+authProvider: {
+  type: String,
+  enum: ["email", "google", "phone", "local"],
+  default: "email",
 },
 
   role: {

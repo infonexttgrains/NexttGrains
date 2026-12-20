@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /account
+Disallow: /orders
+Disallow: /wishlist
+Disallow: /addresses
+Disallow: /payment/
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://www.nexttgrains.com/sitemap.xml

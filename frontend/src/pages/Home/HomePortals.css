@@ -1,0 +1,138 @@
+.ng-portals-section {
+  padding: 56px 28px 16px;
+  background: #ffffff;
+}
+
+.ng-portals-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ng-portals-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.ng-portals-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #355e3b;
+  background: rgba(53, 94, 59, 0.1);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.ng-portals-header h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  color: #1c3a18;
+  margin-bottom: 10px;
+}
+
+.ng-portals-header p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.ng-portals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ng-portal-card {
+  background: #f6f4ee;
+  border: 1px solid #ece7df;
+  border-radius: 18px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ng-portal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(28, 58, 24, 0.07);
+}
+
+.ng-portal-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e5ece6;
+  color: #1c3a18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ng-portal-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1c3a18;
+}
+
+.ng-portal-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555555;
+  flex: 1;
+}
+
+.ng-portal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.ng-portal-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #355e3b;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.ng-portal-btn-primary:hover {
+  background: #1c3a18;
+}
+
+.ng-portal-btn-link {
+  color: #1c3a18;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ng-portal-btn-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .ng-portals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ng-portals-section {
+    padding: 40px 16px 8px;
+  }
+}

@@ -506,16 +506,22 @@ discount:0,
 grandTotal: charges.grandTotal,
 
 };
-    const data=await createPaymentOrder(paymentData);
-
-    openRazorpay(data);
-
+    try {
+      const data = await createPaymentOrder(paymentData);
+      openRazorpay(data);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Unable to initiate payment");
+    }
 };
 const openRazorpay=(data)=>{
+if (!window.Razorpay) {
+  toast.error("Payment gateway failed to load. Please refresh the page.");
+  return;
+}
 
 const options={
 
-key:"rzp_live_Scs4EC8ZA09rTk",
+key: data.key || "rzp_live_Scs4EC8ZA09rTk",
 
 amount:data.razorpayOrder.amount,
 
@@ -565,7 +571,10 @@ color:"#18B75A"
 };
 
 const razor=new window.Razorpay(options);
-
+razor.on("payment.failed", () => {
+  onClose();
+  navigate("/payment/failed");
+});
 razor.open();
 
 }

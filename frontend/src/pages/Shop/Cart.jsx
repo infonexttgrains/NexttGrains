@@ -92,22 +92,18 @@ function Cart({ open, onClose, onCheckout, }) {
 }, [cart, open]);
 
   if (!open) return null;
-const subtotal = cart?.cart
-    ? cart.cart.items.reduce(
-        (sum, item) =>
-            sum + item.product.price * item.quantity,
-        0
-    )
-    : 0;
-const savings = cart?.savings || 0;
-const delivery = charges.deliveryCharge || 0;
-const handlingCharge = charges.handlingFee || 0;
-const platformFee = charges.platformFee || 0;
-const totalPay = charges.grandTotal || 0;
-  const freeLeft = Math.max(
-    0,
-    cart.freeDeliveryLimit || 499 - subtotal
+  const cartItems = cart?.cart?.items || [];
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + (item.product?.price || 0) * item.quantity,
+    0
   );
+  const savings = cart?.savings || 0;
+  const delivery = charges.deliveryCharge || 0;
+  const handlingCharge = charges.handlingFee || 0;
+  const platformFee = charges.platformFee || 0;
+  const totalPay = charges.grandTotal || 0;
+  const freeDeliveryThreshold = cart?.freeDeliveryLimit ?? 499;
+  const freeLeft = Math.max(0, freeDeliveryThreshold - subtotal);
 
   return (
     <>
@@ -190,9 +186,7 @@ const totalPay = charges.grandTotal || 0;
 
           :
 
-          !cart?.cart ||
-
-          cart.cart.items.length===0 ?
+          cartItems.length === 0 ?
 
           <div className="ngCartEmpty">
 
@@ -210,7 +204,7 @@ const totalPay = charges.grandTotal || 0;
 
           {
 
-          cart.cart.items.map(item=>(
+          cartItems.map(item=>(
 
           <div
 
@@ -383,7 +377,7 @@ item.product._id
 
 (
 
-{cart.cart.items.length}
+{cartItems.length}
 
 Items
 

@@ -1,4 +1,5 @@
 import User from "../models/User.js";
+import { notifyVendorStatusChange } from "../services/emailService.js";
 import Product from "../models/Product.js";
 import Order from "../models/Order.js";
 import PDFDocument from "pdfkit";
@@ -777,6 +778,8 @@ vendor.vendorProfile.storeStatus="Suspended";
 
 await vendor.save();
 
+notifyVendorStatusChange({ vendor, status }).catch(() => {});
+
 /* ======================================================
    RESPONSE
 ====================================================== */
@@ -918,6 +921,8 @@ message:"Vendor not found."
 vendor.isDeleted=true;
 
 await vendor.save();
+
+notifyVendorStatusChange({ vendor, status }).catch(() => {});
 
 /* ======================================================
    RESPONSE

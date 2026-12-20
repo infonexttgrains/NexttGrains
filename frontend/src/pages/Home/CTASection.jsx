@@ -1,13 +1,13 @@
 import "./CTASection.css";
-
 import { ArrowRight } from "lucide-react";
-
+import { useNavigate } from "react-router-dom";
 import farmBg from "../../assets/pp3.jpg";
 
 function CTASection() {
+  const navigate = useNavigate();
+
   return (
     <section className="cta-section">
-
       <div
         className="cta-container"
         style={{
@@ -17,11 +17,9 @@ function CTASection() {
           ), url(${farmBg})`,
         }}
       >
-
         <div className="cta-content">
-
           <h2>
-            Eat clean. Live whole. Start 
+            Eat clean. Live whole. Start
             <span> today.</span>
           </h2>
 
@@ -32,22 +30,17 @@ function CTASection() {
           </p>
 
           <div className="cta-buttons">
-
-            <button className="cta-primary-btn">
+            <button
+              type="button"
+              className="cta-primary-btn"
+              onClick={() => navigate("/shop")}
+            >
               Shop Collection
               <ArrowRight size={18} />
             </button>
-
-            {/* <button className="cta-secondary-btn">
-              Meet the Farmers
-            </button> */}
-
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

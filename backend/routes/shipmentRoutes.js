@@ -10,7 +10,11 @@ import {
 
     downloadLabel,
 
-    downloadManifestController
+    downloadManifestController,
+
+    checkServiceabilityController,
+
+    nimbusWebhookController
 
 } from "../controllers/shipmentController.js";
 
@@ -87,5 +91,8 @@ router.get(
     downloadManifestController
 
 );
+
+router.post("/serviceability", checkServiceabilityController);
+router.post("/webhook", nimbusWebhookController);
 
 export default router;

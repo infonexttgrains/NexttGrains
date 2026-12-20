@@ -24,11 +24,11 @@ LogOut
 
 const menuItems=[
 
-// {
-// title:"Dashboard",
-// path:"/vendor/dashboard",
-// icon:<LayoutDashboard size={22}/>
-// },
+{
+title:"Dashboard",
+path:"/vendor/dashboard",
+icon:<LayoutDashboard size={22}/>
+},
 
 {
 title:"Products",
@@ -83,6 +83,11 @@ icon:<CreditCard size={22}/>
 title:"Profile Management",
 path:"/vendor/profile",
 icon:<BadgeCheck size={22}/>
+},
+{
+title:"Support & Help",
+path:"/vendor/support",
+icon:<FileText size={22}/>
 }
 
 ];

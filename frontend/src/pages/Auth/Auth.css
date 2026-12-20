@@ -541,3 +541,200 @@ font-size:18px;
 }
 
 }
+
+
+/* ================= SUPABASE AUTH ADDITIONS ================= */
+
+.ngAuth_labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ngAuth_forgotLink {
+  background: none;
+  border: none;
+  color: #355e3b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ngAuth_forgotLink:hover {
+  text-decoration: underline;
+}
+
+.ngAuth_phoneBtn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px dashed #c8c1b4;
+  background: #f5f1e8;
+  color: #2b2b2b;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ngAuth_phoneBtn:hover {
+  background: #ede7da;
+  border-color: #355e3b;
+}
+
+.ngAuth_soonBadge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #e5ece6;
+  color: #1c3a18;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.ngAuth_textBtn {
+  background: none;
+  border: none;
+  color: #355e3b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ngAuth_textBtn:hover {
+  text-decoration: underline;
+}
+
+.ngAuth_errorText {
+  color: #c53030;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.ngAuth_callbackPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fbf8f1;
+  padding: 24px;
+}
+
+.ngAuth_callbackCard {
+  background: #ffffff;
+  border: 1px solid #ece7df;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(28, 58, 24, 0.08);
+}
+
+.ngAuth_callbackCard h2 {
+  color: #1c3a18;
+  font-size: 22px;
+}
+
+.ngAuth_callbackCard p {
+  color: #555555;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .ngAuth_page {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+
+  .ngAuth_right {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: 32px 20px;
+  }
+
+  .ngAuth_box {
+    width: 100%;
+    max-width: 440px;
+  }
+}
+
+.ngAuth_roleBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #355e3b;
+  background: rgba(53, 94, 59, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ngAuth_portalLinks {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ece7df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #666666;
+}
+
+.ngAuth_portalLinks a {
+  color: #1c3a18;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ngAuth_portalLinks a:hover {
+  text-decoration: underline;
+}
+
+/* ================= ROLE SEGMENTED TABS ================= */
+
+.ngAuth_roleTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #efeae0;
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.ngAuth_roleTab {
+  border: none;
+  background: transparent;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ngAuth_roleTab.active {
+  background: #355e3b;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(28, 58, 24, 0.18);
+}

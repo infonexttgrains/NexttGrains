@@ -1,4 +1,6 @@
 import Order from "../models/Order.js";
+import User from "../models/User.js";
+import { notifyOrderStatusUpdate } from "../services/emailService.js";
 import Cart from "../models/Cart.js";
 import Product from "../models/Product.js";
 import Address from "../models/Address.js";
@@ -934,6 +936,13 @@ export const updateOrderStatus = async (req, res) => {
     });
 
     await order.save();
+
+    const customer = await User.findById(order.user).select("name email");
+    notifyOrderStatusUpdate({
+      order,
+      customer,
+      status: orderStatus,
+    }).catch(() => {});
 
     // 
 

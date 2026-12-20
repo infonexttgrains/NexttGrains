@@ -2,11 +2,13 @@ import express from "express";
 import {
 registerUser,
 loginUser,
+supabaseSync,
 adminLogin,
 adminRegister,
 getProfile,
 vendorRegister,
-vendorLogin
+vendorLogin,
+changePassword
 }
 from "../controllers/authController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -30,6 +32,11 @@ router.post(
 
 loginUser
 
+);
+
+router.post(
+"/supabase-sync",
+supabaseSync
 );
 
 
@@ -76,5 +83,7 @@ authMiddleware,
 getProfile
 
 );
+
+router.put("/change-password", authMiddleware, changePassword);
 
 export default router;

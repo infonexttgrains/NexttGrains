@@ -2,7 +2,7 @@ import "./VendorLogin.css";
 
 import { Store } from "lucide-react";
 import { Link,useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BACKEND_URL } from "../../config/api";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -10,6 +10,12 @@ import { toast } from "react-toastify";
 export default function VendorLogin(){
 
 const navigate=useNavigate();
+
+useEffect(() => {
+  if (localStorage.getItem("vendorToken")) {
+    navigate("/vendor/dashboard", { replace: true });
+  }
+}, [navigate]);
 
 const[email,setEmail]=useState("");
 const[password,setPassword]=useState("");
@@ -62,7 +68,7 @@ res.data.token
 
 toast.success("Login Success");
 
-navigate("/vendor/dashboard");
+navigate("/vendor/dashboard", { replace: true });
 
 }
 
@@ -110,7 +116,11 @@ Sign in to your NexttGrains Vendor Dashboard
 
 </p>
 
-<button className="ngVendorGoogleBtn">
+<button
+  type="button"
+  className="ngVendorGoogleBtn"
+  onClick={() => navigate("/login?role=vendor")}
+>
 
 Continue with Google
 

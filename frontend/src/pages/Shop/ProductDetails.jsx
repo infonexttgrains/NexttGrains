@@ -185,6 +185,22 @@ STONE GROUND
 
 </p>
 
+<p
+  style={{
+    fontSize: 13,
+    color: "#355E3B",
+    fontWeight: 600,
+    margin: "6px 0 10px",
+  }}
+>
+  Sold by{" "}
+  {product.vendorId?.vendorProfile?.storeName ||
+    product.vendorId?.businessName ||
+    product.vendorId?.name ||
+    product.vendorName ||
+    "NexttGrains Verified Farm"}
+</p>
+
 <div className="ngpdRatingRow">
 
 <div className="ngpdRatingBox">

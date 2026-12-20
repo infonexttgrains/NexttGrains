@@ -1,0 +1,178 @@
+.ng-categories-page {
+  min-height: 70vh;
+  background: #f6f4ee;
+  padding: 48px 28px 64px;
+}
+
+.ng-categories-hero {
+  max-width: 1280px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.ng-categories-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #355e3b;
+  background: rgba(53, 94, 59, 0.1);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.ng-categories-hero h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: #1c3a18;
+  margin-bottom: 12px;
+}
+
+.ng-categories-hero p {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.ng-categories-hero-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.ng-categories-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #355e3b;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ng-categories-all-btn:hover {
+  background: #1c3a18;
+  transform: translateY(-1px);
+}
+
+.ng-categories-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.ng-categories-card {
+  background: #ffffff;
+  border: 1px solid #ece7df;
+  border-radius: 18px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ng-categories-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(28, 58, 24, 0.08);
+}
+
+.ng-categories-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #ece7df;
+}
+
+.ng-categories-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.ng-categories-card:hover .ng-categories-img-wrap img {
+  transform: scale(1.04);
+}
+
+.ng-categories-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1c3a18;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.ng-categories-body {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ng-categories-info h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c3a18;
+  margin-bottom: 4px;
+}
+
+.ng-categories-info p {
+  font-size: 13px;
+  color: #666666;
+}
+
+.ng-categories-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f6f4ee;
+  color: #355e3b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ng-categories-card:hover .ng-categories-arrow {
+  background: #355e3b;
+  color: #ffffff;
+}
+
+.ng-categories-state {
+  max-width: 600px;
+  margin: 48px auto;
+  text-align: center;
+  color: #555555;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .ng-categories-page {
+    padding: 32px 16px 48px;
+  }
+}

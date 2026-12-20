@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./AdminLogin.css";
 import { BACKEND_URL } from "../../config/api";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +15,12 @@ import {
 export default function AdminLogin() {
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (localStorage.getItem("adminToken")) {
+      navigate("/admin/dashboard", { replace: true });
+    }
+  }, [navigate]);
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -104,7 +110,7 @@ export default function AdminLogin() {
 
       );
 
-      navigate("/admin/customers");
+      navigate("/admin/dashboard", { replace: true });
 
     }
 

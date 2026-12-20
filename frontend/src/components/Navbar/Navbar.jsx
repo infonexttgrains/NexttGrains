@@ -9,6 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Search,
   User,
+  Store,
   Heart,
   ShoppingCart,
   MapPin,
@@ -690,17 +691,26 @@ const searchResults = (() => {
 
         <div className="nav-actions">
 
-
-          {/* ACCOUNT */}
-
+          {/* CUSTOMER ACCOUNT / LOGIN */}
           <Link
-            to="/account"
-            className="icon-btn"
-            aria-label="Account"
+            to={localStorage.getItem("token") ? "/account" : "/login"}
+            className="icon-btn ng-nav-portal-btn"
+            aria-label="Customer Account Login"
+            title="Customer Account / Login"
           >
-
             <User />
+            <span className="ng-nav-portal-label">Customer</span>
+          </Link>
 
+          {/* VENDOR LOGIN */}
+          <Link
+            to={localStorage.getItem("vendorToken") ? "/vendor/dashboard" : "/login?role=vendor"}
+            className="icon-btn ng-nav-portal-btn"
+            aria-label="Vendor Login"
+            title="Vendor / Seller Login"
+          >
+            <Store />
+            <span className="ng-nav-portal-label">Vendor</span>
           </Link>
 
 
@@ -826,6 +836,20 @@ const searchResults = (() => {
           }
         >
           Contact Us
+        </Link>
+
+        <Link
+          to="/login"
+          onClick={() => setMenuOpen(false)}
+        >
+          Customer Login
+        </Link>
+
+        <Link
+          to="/login?role=vendor"
+          onClick={() => setMenuOpen(false)}
+        >
+          Vendor Login
         </Link>
 
       </div>

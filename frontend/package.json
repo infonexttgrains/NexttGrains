@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@react-google-maps/api": "^2.20.8",
+    "@supabase/supabase-js": "^2.120.1",
     "axios": "^1.17.0",
     "framer-motion": "^12.40.0",
     "jspdf": "^4.2.1",
@@ -23,6 +24,7 @@
     "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.17.0",
     "react-toastify": "^11.1.0",
+    "recharts": "^3.11.3",
     "vite-plugin-sitemap": "^0.8.2"
   },
   "devDependencies": {

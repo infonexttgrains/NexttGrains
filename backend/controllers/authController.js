@@ -1,7 +1,178 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { createClient } from "@supabase/supabase-js";
+import {
+    notifyCustomerWelcome,
+    notifyVendorRegistration,
+} from "../services/emailService.js";
 
+const getSupabaseAdmin = () => {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) return null;
+    return createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+    });
+};
+
+
+// =======================
+// SUPABASE SYNC (Customer)
+// =======================
+
+export const supabaseSync = async (req, res) => {
+    try {
+        const {
+            accessToken,
+            name: bodyName,
+            phone: bodyPhone,
+            role: bodyRole,
+            businessName: bodyBusinessName,
+        } = req.body;
+        const targetRole = bodyRole === "vendor" ? "vendor" : "customer";
+
+        if (!accessToken) {
+            return res.status(400).json({
+                success: false,
+                message: "Supabase access token is required",
+            });
+        }
+
+        const supabaseAdmin = getSupabaseAdmin();
+        if (!supabaseAdmin) {
+            return res.status(500).json({
+                success: false,
+                message: "Supabase is not configured on the server",
+            });
+        }
+
+        const { data: authData, error: authError } = await supabaseAdmin.auth.getUser(accessToken);
+        if (authError || !authData?.user) {
+            return res.status(401).json({
+                success: false,
+                message: authError?.message || "Invalid Supabase session",
+            });
+        }
+
+        const sbUser = authData.user;
+        const email = (sbUser.email || "").toLowerCase().trim();
+        const provider = sbUser.app_metadata?.provider || "email";
+        const metaName =
+            bodyName ||
+            sbUser.user_metadata?.full_name ||
+            sbUser.user_metadata?.name ||
+            (email ? email.split("@")[0] : "NexttGrains User");
+
+        const rawPhone = String(bodyPhone || sbUser.user_metadata?.phone || sbUser.phone || "")
+            .replace(/\D/g, "")
+            .slice(-10);
+        const validPhone = /^[6-9]\d{9}$/.test(rawPhone) ? rawPhone : undefined;
+
+        let user = await User.findOne({ supabaseId: sbUser.id, role: targetRole });
+        if (!user && email) {
+            user = await User.findOne({ email, role: targetRole });
+        }
+
+        if (user) {
+            let changed = false;
+            if (!user.supabaseId) {
+                user.supabaseId = sbUser.id;
+                changed = true;
+            }
+            if (!user.authProvider && provider) {
+                user.authProvider = provider;
+                changed = true;
+            }
+            if (targetRole === "vendor" && bodyBusinessName && !user.businessName) {
+                user.businessName = bodyBusinessName.trim();
+                changed = true;
+            }
+            if (validPhone && !user.phone) {
+                const phoneTaken = await User.findOne({ phone: validPhone, _id: { $ne: user._id } });
+                if (!phoneTaken) {
+                    user.phone = validPhone;
+                    changed = true;
+                }
+            }
+            if (changed) {
+                await user.save();
+            }
+        } else {
+            let phoneToSave = validPhone;
+            if (phoneToSave) {
+                const phoneTaken = await User.findOne({ phone: phoneToSave });
+                if (phoneTaken) {
+                    phoneToSave = undefined;
+                }
+            }
+
+            if (targetRole === "vendor") {
+                const storeName = (bodyBusinessName || sbUser.user_metadata?.businessName || "").trim();
+                user = await User.create({
+                    name: metaName,
+                    email,
+                    ...(phoneToSave ? { phone: phoneToSave } : {}),
+                    businessName: storeName,
+                    supabaseId: sbUser.id,
+                    authProvider: provider === "google" ? "google" : "email",
+                    role: "vendor",
+                    isVerified: true,
+                    vendorProfile: {
+                        storeName,
+                        vendorApprovalStatus: "Pending",
+                    },
+                });
+                notifyVendorRegistration({ vendor: user }).catch(() => {});
+            } else {
+                user = await User.create({
+                    name: metaName,
+                    email,
+                    ...(phoneToSave ? { phone: phoneToSave } : {}),
+                    supabaseId: sbUser.id,
+                    authProvider: provider === "google" ? "google" : "email",
+                    role: "customer",
+                    isVerified: true,
+                });
+                notifyCustomerWelcome(user).catch(() => {});
+            }
+        }
+
+        if (user.isBlocked) {
+            return res.status(403).json({
+                success: false,
+                message: "Your account has been blocked.",
+            });
+        }
+
+        const token = generateToken(user._id);
+        const profileComplete =
+            targetRole === "vendor"
+                ? Boolean((user.businessName || user.vendorProfile?.storeName) && user.phone)
+                : true;
+
+        return res.status(200).json({
+            success: true,
+            token,
+            profileComplete,
+            user: {
+                id: user._id,
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone || "",
+                businessName: user.businessName || "",
+                role: user.role,
+            },
+        });
+    } catch (error) {
+        console.error("SUPABASE SYNC ERROR:", error);
+        return res.status(500).json({
+            success: false,
+            message: error.message || "Authentication sync failed",
+        });
+    }
+};
 
 // =======================
 // Generate JWT Token
@@ -632,6 +803,8 @@ vendor._id
 
 );
 
+notifyVendorRegistration({ vendor }).catch(() => {});
+
 res.status(201).json({
 
 success:true,
@@ -767,4 +940,50 @@ message:err.message
 
 }
 
+};
+
+
+/* ==========================================================
+   CHANGE PASSWORD (AUTHENTICATED USER / VENDOR / ADMIN)
+========================================================== */
+
+export const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword || newPassword.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: "Current password and a new password (min 6 characters) are required.",
+      });
+    }
+
+    const user = await User.findById(req.user.id);
+    if (!user || !user.password) {
+      return res.status(404).json({
+        success: false,
+        message: "Password update not available for this account.",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) {
+      return res.status(400).json({
+        success: false,
+        message: "Current password is incorrect.",
+      });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+
+    return res.json({
+      success: true,
+      message: "Password updated successfully.",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to update password.",
+    });
+  }
 };

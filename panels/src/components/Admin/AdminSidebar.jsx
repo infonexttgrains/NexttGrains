@@ -24,11 +24,11 @@ import {
 } from "lucide-react";
 
 const menuItems=[
-// {
-// title:"Dashboard",
-// path:"/",
-// icon:<LayoutDashboard size={22}/>
-// },
+{
+title:"Dashboard",
+path:"/admin/dashboard",
+icon:<LayoutDashboard size={22}/>
+},
 
 {
 title:"Customers",

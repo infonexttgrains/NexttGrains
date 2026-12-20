@@ -355,3 +355,44 @@ export const generateManifest = async (
     }
 
 };
+
+
+/* ==========================================================
+   CHECK SERVICEABILITY & RATES
+========================================================== */
+
+export const checkNimbusServiceability = async ({
+  origin,
+  destination,
+  payment_type = "prepaid",
+  order_amount = 500,
+  weight = 500,
+}) => {
+  try {
+    const token = await getNimbusAccessToken();
+
+    const { data } = await nimbusAPI.post(
+      "/v1/courier/serviceability",
+      {
+        origin: String(origin),
+        destination: String(destination),
+        payment_type,
+        order_amount: Number(order_amount),
+        weight: Number(weight),
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        timeout: 12000,
+      }
+    );
+
+    return data;
+  } catch (error) {
+    console.log("========== SERVICEABILITY ==========");
+    console.log(error.response?.data || error.message);
+    console.log("====================================");
+    throw error;
+  }
+};

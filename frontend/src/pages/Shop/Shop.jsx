@@ -2,8 +2,9 @@ import "./Shop.css";
 import { useWishlist } from "../../context/WishlistContext";
 import Cart from "./Cart";
 import { useCart } from "../../context/CartContext";
-import { useEffect,useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import SEO from "../../components/SEO/SEO";
 import { BACKEND_URL } from "../../config/api";
 import axios from "axios";
 import {
@@ -15,11 +16,15 @@ import {
 } from "lucide-react";
 
 function Shop() {
+const [searchParams] = useSearchParams();
 const [products,setProducts] = useState([]);
 const { toggleWishlist, isWishlisted, }=useWishlist();
 const { addToCart } = useCart();
 const [loading,setLoading] = useState(true);
-const [selectedCategories, setSelectedCategories] = useState([]);
+const [selectedCategories, setSelectedCategories] = useState(() => {
+  const initialCat = searchParams.get("category");
+  return initialCat ? [initialCat] : [];
+});
 const [maxPrice, setMaxPrice] = useState(5000);
 const [sortBy, setSortBy] = useState("popular");
 const [filtersOpen, setFiltersOpen] = useState(true);
@@ -77,11 +82,13 @@ let filteredProducts = [...products];
 
 // Category Filter
 if (selectedCategories.length > 0) {
-
-  filteredProducts = filteredProducts.filter(product =>
-    selectedCategories.includes(product.category)
+  filteredProducts = filteredProducts.filter((product) =>
+    selectedCategories.some((cat) => {
+      const pCat = (product.category || "").toLowerCase();
+      const sCat = cat.toLowerCase();
+      return pCat === sCat || pCat.includes(sCat) || sCat.includes(pCat);
+    })
   );
-
 }
 
 // Price Filter
@@ -112,6 +119,11 @@ else if (sortBy === "latest") {
 
   return (
     <section className="shop-page">
+      <SEO
+        title="Shop Organic Grains, Flours & Pulses"
+        description="Shop 100% organic grains, stone-ground flours, cold-pressed oils, rice, and pulses direct from partner farms."
+        path="/shop"
+      />
 
       <div className="shop-topbar">
         <div>
@@ -374,6 +386,22 @@ color="#ef4444"
                 </div>
 
                 <h4>{item.name}</h4>
+
+                <p
+                  style={{
+                    fontSize: 12,
+                    color: "#355E3B",
+                    fontWeight: 600,
+                    marginBottom: 4,
+                  }}
+                >
+                  Sold by{" "}
+                  {item.vendorId?.vendorProfile?.storeName ||
+                    item.vendorId?.businessName ||
+                    item.vendorId?.name ||
+                    item.vendorName ||
+                    "NexttGrains Farm"}
+                </p>
 
                 <p className="shop-product-desc">
 

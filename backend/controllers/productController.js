@@ -217,6 +217,7 @@ const products = await Product.find({
 status:"Active",
 stock:{ $gt:0 }
 })
+.populate("vendorId", "name businessName vendorProfile.storeName vendorProfile.city")
 .sort({createdAt:-1});
 
 res.json({
@@ -244,7 +245,8 @@ export const getSingleProduct = async (req,res)=>{
 
 try{
 
-const product = await Product.findById(req.params.id);
+const product = await Product.findById(req.params.id)
+.populate("vendorId", "name businessName vendorProfile.storeName vendorProfile.city");
 
 if(!product){
 
@@ -1483,7 +1485,8 @@ export const changeNewArrival = async (req, res) => {
     console.log("Product ID:", req.params.id);
     console.log("Body:", req.body);
 
-    const product = await Product.findById(req.params.id);
+    const product = await Product.findById(req.params.id)
+.populate("vendorId", "name businessName vendorProfile.storeName vendorProfile.city");
 
     if (!product) {
       return res.status(404).json({

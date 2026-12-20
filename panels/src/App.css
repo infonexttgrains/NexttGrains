@@ -5,11 +5,9 @@
 }
 
 body{
-
     background:#F7F3EA;
-
-    overflow:hidden;
-
+    overflow-x:hidden;
+    overflow-y:auto;
 }
 
 .ngAdminWrapper{

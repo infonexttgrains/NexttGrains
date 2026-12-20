@@ -195,7 +195,7 @@ setLoading(false);
 
                 <h1 className="next-contact-title">
 
-                    Let's Start a
+                    Let's Start a{" "}
                     <span>
 
                         Conversation

@@ -1,4 +1,5 @@
 import express from "express";
+import EmailLog from "../models/EmailLog.js";
 
 import {
 
@@ -127,5 +128,14 @@ router.put(
 replyContact
 
 );
+
+router.get("/email-logs", async (req, res) => {
+  try {
+    const logs = await EmailLog.find().sort({ createdAt: -1 }).limit(50);
+    res.json({ success: true, logs });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
 
 export default router;

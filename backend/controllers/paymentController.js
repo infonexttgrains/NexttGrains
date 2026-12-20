@@ -6,6 +6,8 @@ import Address from "../models/Address.js";
 import Finance from "../models/Finance.js";
 // Nimbus Shipment Service
 import { createNimbusShipment } from "../services/nimbusService.js";
+import { notifyOrderPlaced } from "../services/emailService.js";
+import User from "../models/User.js";
 
 
 // =========================
@@ -337,6 +339,8 @@ console.log("Creating Razorpay Order...");
 
             success: true,
 
+            key: process.env.RAZORPAY_KEY_ID,
+
             order,
 
             razorpayOrder,
@@ -473,6 +477,17 @@ catch(error){
     console.log(error.message);
 
 }
+
+        const customer = await User.findById(order.user).select("name email");
+        const vendorIds = (order.items || []).map((i) => i.vendor).filter(Boolean);
+        const vendors = vendorIds.length
+            ? await User.find({ _id: { $in: vendorIds } }).select("email")
+            : [];
+        notifyOrderPlaced({
+            order,
+            customer,
+            vendorEmails: vendors.map((v) => v.email),
+        }).catch(() => {});
 
         return res.json({
             success: true,

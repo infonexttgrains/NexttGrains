@@ -5,6 +5,7 @@ import {
     getDashboard,
     logout,
 } from "../../services/accountApi";
+import { signOutAll } from "../../services/supabaseAuth";
 import {
   IoCubeOutline,
   IoHeartOutline,
@@ -52,56 +53,41 @@ const [recommended,setRecommended]=useState([]);
 const [loading,setLoading]=useState(true);
 
 const fetchAccount = async () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        setLoading(false);
+        navigate("/login", { replace: true });
+        return;
+    }
 
     try {
-
-        const token = localStorage.getItem("token");
-
-const res = await getDashboard();
-           console.log(res.data);
+        const res = await getDashboard();
         const data = res.data.data;
 
-        setProfile(data.profile);
-
-        setStats(data.stats);
-
-        setRecentOrders(data.recentOrders);
-
-        setRecommended(data.recommendedProducts);
-
-        setInsights(data.insights);
-
+        setProfile(data.profile || {});
+        setStats(data.stats || { orders: 0, wishlist: 0, wallet: 0, saved: 0 });
+        setRecentOrders(data.recentOrders || []);
+        setRecommended(data.recommendedProducts || []);
+        setInsights(data.insights || {});
         setLoading(false);
-
-    }
-
-    catch (err) {
-
+    } catch (err) {
         console.log(err);
-
+        if (err?.response?.status === 401) {
+            localStorage.removeItem("token");
+            navigate("/login", { replace: true });
+            return;
+        }
         setLoading(false);
-
     }
-
 };
 const handleLogout = async () => {
-
-    try{
-
+    try {
         await logout();
-
-    }
-
-    catch(err){
-
+    } catch (err) {
         console.log(err);
-
     }
-
-    localStorage.removeItem("token");
-
+    await signOutAll();
     navigate("/login");
-
 };
 
 useEffect(()=>{
@@ -135,8 +121,8 @@ if (loading) {
 
             <img
               src={
-    profile.profileImage ||
-    "https://ui-avatars.com/api/?name=User"
+                profile.profileImage ||
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name || "User")}&background=355E3B&color=fff`
               }
               alt=""
               className="ngAcc_avatar"
@@ -144,9 +130,9 @@ if (loading) {
 
             <div>
 
-              <h2>{profile.name}</h2>
+              <h2>{profile.name || "NexttGrains Member"}</h2>
 
-              <p>{profile.phone}</p>
+              <p>{profile.phone || profile.email}</p>
 
             </div>
 

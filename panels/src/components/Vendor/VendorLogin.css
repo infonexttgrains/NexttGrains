@@ -239,3 +239,9 @@ font-size:34px;
 }
 
 }
+
+.ngVendorGoogleBtn {
+  color: #1c3a18 !important;
+  background: #ffffff !important;
+  border: 1px solid #dcd6ca !important;
+}

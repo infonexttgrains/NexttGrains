@@ -1524,3 +1524,90 @@ color: inherit;
   }
 
 }
+
+/* =========================
+   PORTAL ICON LABELS (CUSTOMER / VENDOR / ADMIN)
+========================= */
+.ng-nav-portal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #1f1f1f;
+  padding: 4px 6px;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ng-nav-portal-btn:hover {
+  background: rgba(53, 94, 59, 0.1);
+  color: #1c3a18;
+}
+
+.ng-nav-portal-btn:hover svg {
+  color: #355e3b;
+}
+
+.ng-nav-portal-label {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 768px) {
+  .ng-nav-portal-label {
+    display: none;
+  }
+
+  .ng-nav-portal-btn {
+    padding: 2px;
+  }
+}
+
+/* =========================
+   PREVENT NAVBAR OVERFLOW AT 1280px LAPTOP VIEWPORT
+========================= */
+@media (min-width: 1025px) {
+  .navbar-container {
+    padding: 0 18px;
+    gap: 10px;
+  }
+
+  .nav-logo {
+    width: auto;
+    min-width: 180px;
+  }
+
+  .search-wrapper {
+    flex: 1 1 180px;
+    max-width: 250px;
+    min-width: 150px;
+    margin-left: 0 !important;
+  }
+
+  .search-box {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+  .nav-links {
+    margin-left: 4px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .ng-nav-portal-btn {
+    padding: 4px 4px;
+  }
+}

@@ -9,6 +9,7 @@ import GrainStandard from "./GrainStandard";
 import OurStory from "./OurStory"; 
 import Testimonials from "./Testimonials";
 import CTASection from "./CTASection";
+import HomePortals from "./HomePortals";
 
 function Home() {
   return (
@@ -24,6 +25,7 @@ function Home() {
       <OurStory />
       <Testimonials />
       <CTASection />
+      <HomePortals />
     </>
   );
 }

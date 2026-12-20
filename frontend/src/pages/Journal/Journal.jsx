@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 
 import BlogCard from "../../components/BlogCard/BlogCard";
+import SEO from "../../components/SEO/SEO";
 
 import {
   getPublishedBlogs,
@@ -81,78 +82,49 @@ const featuredBlog = useMemo(() => {
       FILTERED BLOGS
   ========================================== */
 
+  const isFiltering = Boolean(search.trim()) || selectedCategory !== "All";
+
   const filteredBlogs = useMemo(() => {
-
-    // let data = [...blogs];
-
-    /* Remove featured blog from grid */
-
+    /* Include all blogs when searching or filtering by category; otherwise exclude featured banner */
     let data =
-blogs.length > 1
-? blogs.filter(blog => blog._id !== featuredBlog?._id)
-: blogs;
+      !isFiltering && blogs.length > 1
+        ? blogs.filter((blog) => blog._id !== featuredBlog?._id)
+        : [...blogs];
+
     /* Category */
-
     if (selectedCategory !== "All") {
-
       data = data.filter(
         (blog) =>
-          blog.category === selectedCategory
+          (blog.category || "").toLowerCase() ===
+          selectedCategory.toLowerCase()
       );
-
     }
 
     /* Search */
-
     if (search.trim()) {
-
-      const keyword =
-        search.toLowerCase();
-
+      const keyword = search.trim().toLowerCase();
       data = data.filter((blog) => {
-
         return (
-
-          blog.title
-            ?.toLowerCase()
-            .includes(keyword)
-
-          ||
-
-          blog.shortDescription
-            ?.toLowerCase()
-            .includes(keyword)
-
-          ||
-
-          blog.category
-            ?.toLowerCase()
-            .includes(keyword)
-
-          ||
-
-          blog.tags?.join(" ")
-            .toLowerCase()
-            .includes(keyword)
-
+          blog.title?.toLowerCase().includes(keyword) ||
+          blog.shortDescription?.toLowerCase().includes(keyword) ||
+          blog.content?.toLowerCase().includes(keyword) ||
+          blog.category?.toLowerCase().includes(keyword) ||
+          blog.tags?.join(" ").toLowerCase().includes(keyword)
         );
-
       });
-
     }
 
     return data;
-
-  }, [
-    blogs,
-    featuredBlog,
-    search,
-    selectedCategory,
-  ]);
+  }, [blogs, featuredBlog, search, selectedCategory, isFiltering]);
 
  return (
 
 <div className="journal-page-container">
+    <SEO
+      title="Journal — Stories, Recipes & Food Science"
+      description="Read recipes, food science, farmer stories, and sustainability insights behind NexttGrains organic grains."
+      path="/journal"
+    />
 
     {/* ==========================================
             HERO
@@ -165,9 +137,9 @@ blogs.length > 1
         </p>
 
         <h1 className="journal-page-heading">
-            Stories from the field,
+            Stories from the field,{" "}
             <br />
-            the mill,
+            the mill,{" "}
             <br />
             and the kitchen.
         </h1>
@@ -266,7 +238,7 @@ blogs.length > 1
     ========================================== */}
 
     {
-        featuredBlog && (
+        featuredBlog && !isFiltering && (
 
             <section className="journal-page-featured-section">
 

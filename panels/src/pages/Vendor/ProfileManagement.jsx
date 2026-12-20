@@ -1,6 +1,7 @@
 import "./ProfileManagement.css";
 
 import { useEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { BACKEND_URL } from "../../config/api";
 import axios from "axios";
 
@@ -25,6 +26,9 @@ import {
 const API = `${BACKEND_URL}/api/vendor/profile`;
 
 function ProfileManagement() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isOnboarding = searchParams.get("onboarding") === "1";
 
   const token = localStorage.getItem("vendorToken");
 
@@ -678,6 +682,46 @@ const onAadhaarChange = (e) => {
   return (
 
     <div className="vendorProfilePage">
+
+      {isOnboarding && (
+        <div
+          style={{
+            background: "#eef4ef",
+            border: "1px solid #355e3b",
+            borderRadius: 12,
+            padding: "14px 18px",
+            marginBottom: 18,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 12,
+            color: "#1c3a18",
+          }}
+        >
+          <div>
+            <strong>Welcome to NexttGrains Vendor Studio!</strong>{" "}
+            <span>
+              Complete your store name, contact details, address, and business KYC below — or go to your dashboard and finish later.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/vendor/dashboard")}
+            style={{
+              background: "#355e3b",
+              color: "#fff",
+              border: "none",
+              borderRadius: 8,
+              padding: "8px 14px",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            Go to Dashboard
+          </button>
+        </div>
+      )}
 
       {/* ================= HEADER ================= */}
 
