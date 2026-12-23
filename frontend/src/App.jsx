@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useState } from "react";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
+import AuthModal from "./components/AuthModal/AuthModal";
 import { useCart } from "./context/CartContext";
 
 import Home from "./pages/Home/Home";
@@ -77,6 +78,7 @@ const closeAddress = () => {
   return (
 
     <BrowserRouter>
+<AuthModal />
 <Cart
     open={cartOpen}
     onClose={closeCart}

@@ -1,6 +1,6 @@
 import "./HomePortals.css";
-import { Link } from "react-router-dom";
 import { UserCheck, Store, ArrowRight } from "lucide-react";
+import { openAuthModal } from "../../utils/authModalEvents";
 
 export default function HomePortals() {
   return (
@@ -26,13 +26,23 @@ export default function HomePortals() {
               addresses, and reorder your monthly staples.
             </p>
             <div className="ng-portal-actions">
-              <Link to="/login?role=customer" className="ng-portal-btn-primary">
+              <button
+                type="button"
+                className="ng-portal-btn-primary"
+                style={{ border: "none", cursor: "pointer" }}
+                onClick={() => openAuthModal({ mode: "login", role: "customer" })}
+              >
                 Login as Customer
                 <ArrowRight size={16} />
-              </Link>
-              <Link to="/register?role=customer" className="ng-portal-btn-link">
+              </button>
+              <button
+                type="button"
+                className="ng-portal-btn-link"
+                style={{ background: "none", border: "none", cursor: "pointer" }}
+                onClick={() => openAuthModal({ mode: "register", role: "customer" })}
+              >
                 Sign Up as Customer
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -46,13 +56,23 @@ export default function HomePortals() {
               your store details, and manage products, orders, and payouts.
             </p>
             <div className="ng-portal-actions">
-              <Link to="/login?role=vendor" className="ng-portal-btn-primary">
+              <button
+                type="button"
+                className="ng-portal-btn-primary"
+                style={{ border: "none", cursor: "pointer" }}
+                onClick={() => openAuthModal({ mode: "login", role: "vendor" })}
+              >
                 Login as Vendor
                 <ArrowRight size={16} />
-              </Link>
-              <Link to="/register?role=vendor" className="ng-portal-btn-link">
+              </button>
+              <button
+                type="button"
+                className="ng-portal-btn-link"
+                style={{ background: "none", border: "none", cursor: "pointer" }}
+                onClick={() => openAuthModal({ mode: "register", role: "vendor" })}
+              >
                 Sign Up as Vendor
-              </Link>
+              </button>
             </div>
           </div>
         </div>

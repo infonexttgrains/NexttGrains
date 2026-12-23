@@ -1,0 +1,305 @@
+.ngModal_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 28, 13, 0.56);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: ngModalFade 0.18s ease-out;
+}
+
+@keyframes ngModalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ngModal_card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fbf8f1;
+  border: 1px solid #e6dfd1;
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 24px 48px rgba(15, 28, 13, 0.25);
+  animation: ngModalPop 0.2s ease-out;
+}
+
+@keyframes ngModalPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ngModal_close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5dfd2;
+  background: #ffffff;
+  color: #1c3a18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ngModal_close:hover {
+  background: #f0ebe0;
+}
+
+.ngModal_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1c3a18;
+  margin-bottom: 16px;
+}
+
+.ngModal_logoDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f5b94b;
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.ngModal_modeTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ece6d9;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.ngModal_modeTabs button {
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555555;
+  cursor: pointer;
+}
+
+.ngModal_modeTabs button.active {
+  background: #355e3b;
+  color: #ffffff;
+}
+
+.ngModal_rolePills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ngModal_rolePills button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #d9d1c3;
+  background: #ffffff;
+  color: #444444;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ngModal_rolePills button.active {
+  border-color: #355e3b;
+  background: #e6efe7;
+  color: #1c3a18;
+}
+
+.ngModal_notice {
+  background: #eef4ef;
+  border: 1px solid #b7d7a8;
+  color: #1c3a18;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.ngModal_error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.ngModal_error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ngModal_googleBtn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #dcd4c6;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.ngModal_googleBtn:hover {
+  background: #f5f2ea;
+}
+
+.ngModal_divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: #777777;
+  font-size: 12px;
+}
+
+.ngModal_divider span {
+  flex: 1;
+  height: 1px;
+  background: #e2dacb;
+}
+
+.ngModal_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ngModal_form h2 {
+  font-size: 20px;
+  color: #1c3a18;
+}
+
+.ngModal_sub {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 4px;
+}
+
+.ngModal_form input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #d9d1c3;
+  background: #ffffff;
+  font-size: 14px;
+  color: #1f1f1f;
+}
+
+.ngModal_passwordWrap {
+  position: relative;
+}
+
+.ngModal_passwordWrap input {
+  padding-right: 40px;
+}
+
+.ngModal_eyeBtn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #666666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.ngModal_forgotRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ngModal_linkBtn {
+  background: none;
+  border: none;
+  color: #355e3b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ngModal_linkBtn:hover {
+  text-decoration: underline;
+}
+
+.ngModal_primaryBtn {
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  background: #355e3b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ngModal_primaryBtn:hover {
+  background: #1c3a18;
+}
+
+.ngModal_phoneBtn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed #ccc4b5;
+  background: #f4efe4;
+  color: #2b2b2b;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ngModal_soon {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #e5ece6;
+  color: #1c3a18;
+  padding: 2px 7px;
+  border-radius: 999px;
+}

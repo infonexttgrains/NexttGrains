@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { getWishlist, toggleWishlist } from "../services/wishlistApi";
+import { openAuthModal } from "../utils/authModalEvents";
 
 const WishlistContext = createContext();
 
@@ -40,7 +41,11 @@ export const WishlistProvider = ({ children }) => {
   const toggle = async (productId) => {
     const token = localStorage.getItem("token");
     if (!token) {
-      toast.error("Please login first");
+      openAuthModal({
+        mode: "login",
+        role: "customer",
+        notice: "Please sign in to save items to your wishlist.",
+      });
       return;
     }
 

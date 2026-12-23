@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { BACKEND_URL } from "../config/api";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { openAuthModal } from "../utils/authModalEvents";
 
 const CartContext = createContext();
 
@@ -71,7 +72,11 @@ export const CartProvider = ({ children }) => {
   const addToCart = async (productId, quantity = 1) => {
     const { userId, token } = getAuthSession();
     if (!userId || !token) {
-      toast.error("Please login first");
+      openAuthModal({
+        mode: "login",
+        role: "customer",
+        notice: "Please sign in to add items to your cart.",
+      });
       return;
     }
 

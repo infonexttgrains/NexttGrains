@@ -22,6 +22,7 @@ import { PiLeafLight } from "react-icons/pi";
 
 import axios from "axios";
 import { BACKEND_URL } from "../../config/api";
+import { openAuthModal } from "../../utils/authModalEvents";
 
 
 function Navbar() {
@@ -692,26 +693,40 @@ const searchResults = (() => {
         <div className="nav-actions">
 
           {/* CUSTOMER ACCOUNT / LOGIN */}
-          <Link
-            to={localStorage.getItem("token") ? "/account" : "/login"}
+          <button
+            type="button"
             className="icon-btn ng-nav-portal-btn"
             aria-label="Customer Account Login"
             title="Customer Account / Login"
+            onClick={() => {
+              if (localStorage.getItem("token")) {
+                navigate("/account");
+              } else {
+                openAuthModal({ mode: "login", role: "customer" });
+              }
+            }}
           >
             <User />
             <span className="ng-nav-portal-label">Customer</span>
-          </Link>
+          </button>
 
           {/* VENDOR LOGIN */}
-          <Link
-            to={localStorage.getItem("vendorToken") ? "/vendor/dashboard" : "/login?role=vendor"}
+          <button
+            type="button"
             className="icon-btn ng-nav-portal-btn"
             aria-label="Vendor Login"
             title="Vendor / Seller Login"
+            onClick={() => {
+              if (localStorage.getItem("vendorToken")) {
+                navigate("/vendor/dashboard");
+              } else {
+                openAuthModal({ mode: "login", role: "vendor" });
+              }
+            }}
           >
             <Store />
             <span className="ng-nav-portal-label">Vendor</span>
-          </Link>
+          </button>
 
 
 
@@ -847,7 +862,13 @@ const searchResults = (() => {
 
         <Link
           to="/login?role=vendor"
-          onClick={() => setMenuOpen(false)}
+          onClick={(e) => {
+            setMenuOpen(false);
+            if (!localStorage.getItem("vendorToken")) {
+              e.preventDefault();
+              openAuthModal({ mode: "login", role: "vendor" });
+            }
+          }}
         >
           Vendor Login
         </Link>
