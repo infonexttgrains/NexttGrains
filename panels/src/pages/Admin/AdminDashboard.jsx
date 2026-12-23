@@ -11,6 +11,7 @@ import {
   Boxes,
   Clock,
   ArrowRight,
+  Receipt,
 } from "lucide-react";
 
 export default function AdminDashboard() {
@@ -47,8 +48,23 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  const validOrders = recentOrders.filter((o) => o.orderStatus !== "Cancelled");
+  const computedGross = validOrders.reduce(
+    (s, o) => s + Number(o.grandTotal || o.totalAmount || 0),
+    0
+  );
   const totalSales = Number(
-    orderStats.totalRevenue ?? orderStats.grossSales ?? 0
+    orderStats.totalRevenue ?? orderStats.grossSales ?? computedGross
+  );
+  const adminFeeRevenue = validOrders.reduce(
+    (s, o) =>
+      s +
+      Number(o.tax || 0) +
+      Number(o.deliveryCharge || 0) +
+      Number(o.handlingCharge || 0) +
+      Number(o.platformFee || 0) +
+      Number(o.packingCharge || 0),
+    0
   );
   const totalOrders = Number(
     orderStats.totalOrders ?? recentOrders.length ?? 0
@@ -66,7 +82,7 @@ export default function AdminDashboard() {
       <div className="vd-header">
         <div>
           <h1>Admin Dashboard</h1>
-          <p>Live overview of NexttGrains sales, orders, vendors, and inventory.</p>
+          <p>Live overview of NexttGrains product sales, admin charges (GST, delivery &amp; handling), vendors, and orders.</p>
         </div>
         <div className="vd-header-actions">
           <button
@@ -80,9 +96,9 @@ export default function AdminDashboard() {
           <button
             type="button"
             className="vd-btn-secondary"
-            onClick={() => navigate("/admin/vendors")}
+            onClick={() => navigate("/admin/finance")}
           >
-            Review Vendors
+            Charges &amp; Finance
           </button>
         </div>
       </div>
@@ -97,6 +113,13 @@ export default function AdminDashboard() {
               <div>
                 <span>Gross Sales</span>
                 <h3>₹{totalSales.toLocaleString("en-IN")}</h3>
+              </div>
+            </div>
+            <div className="vd-stat-card">
+              <div className="vd-stat-icon"><Receipt size={20} /></div>
+              <div>
+                <span>Admin Fees (GST/Del/Handling)</span>
+                <h3>₹{adminFeeRevenue.toLocaleString("en-IN")}</h3>
               </div>
             </div>
             <div className="vd-stat-card">
@@ -123,15 +146,8 @@ export default function AdminDashboard() {
             <div className="vd-stat-card">
               <div className="vd-stat-icon"><Store size={20} /></div>
               <div>
-                <span>Vendors</span>
+                <span>Vendors ({pendingVendors} pending)</span>
                 <h3>{vendorCount}</h3>
-              </div>
-            </div>
-            <div className="vd-stat-card">
-              <div className="vd-stat-icon warn"><Users size={20} /></div>
-              <div>
-                <span>Pending Approvals</span>
-                <h3>{pendingVendors}</h3>
               </div>
             </div>
           </div>
@@ -153,20 +169,30 @@ export default function AdminDashboard() {
                       <th>Order ID</th>
                       <th>Customer</th>
                       <th>Status</th>
-                      <th>Payment</th>
-                      <th>Amount</th>
+                      <th>Vendor Share</th>
+                      <th>Admin Fees</th>
+                      <th>Total</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {recentOrders.slice(0, 8).map((o) => (
-                      <tr key={o._id}>
-                        <td>#{o.orderId || o._id.slice(-6)}</td>
-                        <td>{o.user?.name || o.shippingAddress?.name || "Customer"}</td>
-                        <td><span className="vd-badge">{o.orderStatus}</span></td>
-                        <td>{o.paymentStatus || "Pending"}</td>
-                        <td>₹{o.grandTotal || o.totalAmount || 0}</td>
-                      </tr>
-                    ))}
+                    {recentOrders.slice(0, 8).map((o) => {
+                      const adminFees =
+                        Number(o.tax || 0) +
+                        Number(o.deliveryCharge || 0) +
+                        Number(o.handlingCharge || 0) +
+                        Number(o.platformFee || 0) +
+                        Number(o.packingCharge || 0);
+                      return (
+                        <tr key={o._id}>
+                          <td>#{o.orderId || o._id.slice(-6)}</td>
+                          <td>{o.user?.name || o.shippingAddress?.name || "Customer"}</td>
+                          <td><span className="vd-badge">{o.orderStatus}</span></td>
+                          <td>₹{o.subtotal || 0}</td>
+                          <td>₹{adminFees}</td>
+                          <td><strong>₹{o.grandTotal || o.totalAmount || 0}</strong></td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

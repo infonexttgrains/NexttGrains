@@ -1,6 +1,6 @@
 import Order from "../models/Order.js";
 import User from "../models/User.js";
-import { notifyOrderStatusUpdate } from "../services/emailService.js";
+import { notifyOrderPlaced, notifyOrderStatusUpdate } from "../services/emailService.js";
 import Cart from "../models/Cart.js";
 import Product from "../models/Product.js";
 import Address from "../models/Address.js";
@@ -421,7 +421,16 @@ await Payment.create({
 
         await cart.save();
 
-
+        const customer = await User.findById(userId).select("name email");
+        const vendorIds = (order.items || []).map((i) => i.vendor).filter(Boolean);
+        const vendors = vendorIds.length
+            ? await User.find({ _id: { $in: vendorIds } }).select("email")
+            : [];
+        notifyOrderPlaced({
+            order,
+            customer,
+            vendorEmails: vendors.map((v) => v.email),
+        }).catch(() => {});
 
         /* ==========================
            RESPONSE

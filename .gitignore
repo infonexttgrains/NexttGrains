@@ -8,3 +8,5 @@
 # Build outputs
 **/dist
 **/.next
+.vercel
+.env*

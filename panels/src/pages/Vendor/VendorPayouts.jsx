@@ -5,11 +5,6 @@ import { BACKEND_URL } from "../../config/api";
 
 export default function VendorPayouts() {
   const [orders, setOrders] = useState([]);
-  const [commissionRule, setCommissionRule] = useState({
-    commissionType: "Percentage",
-    commission: 12,
-    settlementDays: 7,
-  });
   const [loading, setLoading] = useState(true);
 
   const vendor = useMemo(() => {
@@ -30,53 +25,56 @@ export default function VendorPayouts() {
     const token = localStorage.getItem("vendorToken");
     const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-    Promise.all([
-      axios.get(`${BACKEND_URL}/api/orders/vendor/${vendorId}`, { headers }).catch(() => ({ data: {} })),
-      axios.get(`${BACKEND_URL}/api/finance`, { headers }).catch(() => ({ data: {} })),
-    ])
-      .then(([ordRes, finRes]) => {
+    axios
+      .get(`${BACKEND_URL}/api/orders/vendor/${vendorId}`, { headers })
+      .then((ordRes) => {
         setOrders(ordRes.data?.orders || []);
-        const fin = finRes.data?.finance || finRes.data?.data || {};
-        const vendorCfg = fin.vendor || fin.vendorSettings || {};
-        if (vendorCfg.commission !== undefined) {
-          setCommissionRule({
-            commissionType: vendorCfg.commissionType || "Percentage",
-            commission: Number(vendorCfg.commission),
-            settlementDays: Number(vendorCfg.settlementDays || 7),
-          });
-        }
       })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, [vendorId]);
 
-  const calcCommission = (amount) => {
-    if (commissionRule.commissionType === "Flat") {
-      return Math.min(amount, commissionRule.commission);
+  const getVendorSellingPrice = (order) => {
+    if (Array.isArray(order.items) && order.items.length > 0 && vendorId) {
+      const matchingItems = order.items.filter(
+        (i) => String(i.vendor?._id || i.vendor || "") === String(vendorId)
+      );
+      if (matchingItems.length > 0) {
+        return matchingItems.reduce(
+          (sum, item) => sum + Number(item.total ?? Number(item.price || 0) * Number(item.quantity || 1)),
+          0
+        );
+      }
     }
-    return Math.round((amount * commissionRule.commission) / 100);
+    return Number(order.subtotal || 0);
+  };
+
+  const getAdminCharges = (order) => {
+    return (
+      Number(order.tax || 0) +
+      Number(order.deliveryCharge || 0) +
+      Number(order.handlingCharge || 0) +
+      Number(order.platformFee || 0) +
+      Number(order.packingCharge || 0)
+    );
   };
 
   const summary = useMemo(() => {
     const valid = orders.filter((o) => o.orderStatus !== "Cancelled");
-    const gross = valid.reduce((s, o) => s + Number(o.grandTotal || o.subtotal || 0), 0);
-    const commission = valid.reduce(
-      (s, o) => s + calcCommission(Number(o.grandTotal || o.subtotal || 0)),
-      0
-    );
-    const net = gross - commission;
+    const vendorProductTotal = valid.reduce((s, o) => s + getVendorSellingPrice(o), 0);
+    const adminChargesTotal = valid.reduce((s, o) => s + getAdminCharges(o), 0);
     const settled = valid
       .filter((o) => o.orderStatus === "Delivered")
-      .reduce((s, o) => {
-        const amt = Number(o.grandTotal || o.subtotal || 0);
-        return s + (amt - calcCommission(amt));
-      }, 0);
-    return { gross, commission, net, settled, pending: Math.max(0, net - settled), valid };
-  }, [orders, commissionRule]);
+      .reduce((s, o) => s + getVendorSellingPrice(o), 0);
 
-  const ruleLabel =
-    commissionRule.commissionType === "Flat"
-      ? `₹${commissionRule.commission} flat/order`
-      : `${commissionRule.commission}%`;
+    return {
+      vendorProductTotal,
+      adminChargesTotal,
+      settled,
+      pending: Math.max(0, vendorProductTotal - settled),
+      valid,
+    };
+  }, [orders, vendorId]);
 
   return (
     <div className="vd-page">
@@ -84,8 +82,7 @@ export default function VendorPayouts() {
         <div>
           <h1>Earnings &amp; Payouts</h1>
           <p>
-            Order-wise earnings, platform commission ({ruleLabel}), and{" "}
-            {commissionRule.settlementDays}-day settlement cycle.
+            100% of Product Selling Price goes to Vendor; GST, delivery, handling &amp; platform charges go to Admin.
           </p>
         </div>
       </div>
@@ -97,25 +94,25 @@ export default function VendorPayouts() {
           <div className="vd-stats-grid">
             <div className="vd-stat-card">
               <div>
-                <span>Gross Order Value</span>
-                <h3>₹{summary.gross.toLocaleString("en-IN")}</h3>
+                <span>Product Selling Price (Vendor)</span>
+                <h3>₹{summary.vendorProductTotal.toLocaleString("en-IN")}</h3>
               </div>
             </div>
             <div className="vd-stat-card">
               <div>
-                <span>Platform Commission ({ruleLabel})</span>
-                <h3>₹{summary.commission.toLocaleString("en-IN")}</h3>
+                <span>GST, Delivery &amp; Handling (Admin)</span>
+                <h3>₹{summary.adminChargesTotal.toLocaleString("en-IN")}</h3>
               </div>
             </div>
             <div className="vd-stat-card">
               <div>
-                <span>Settled Earnings</span>
+                <span>Settled Payout (Delivered)</span>
                 <h3>₹{summary.settled.toLocaleString("en-IN")}</h3>
               </div>
             </div>
             <div className="vd-stat-card">
               <div>
-                <span>Pending Payout</span>
+                <span>Pending Vendor Payout</span>
                 <h3>₹{summary.pending.toLocaleString("en-IN")}</h3>
               </div>
             </div>
@@ -123,7 +120,7 @@ export default function VendorPayouts() {
 
           <div className="vd-panel">
             <div className="vd-panel-head">
-              <h2>Order-wise Breakdown</h2>
+              <h2>Order-wise Payout Breakdown</h2>
             </div>
             {summary.valid.length === 0 ? (
               <p className="vd-empty">No completed or active orders yet.</p>
@@ -134,22 +131,25 @@ export default function VendorPayouts() {
                     <tr>
                       <th>Order ID</th>
                       <th>Status</th>
-                      <th>Gross</th>
-                      <th>Commission ({ruleLabel})</th>
-                      <th>Net Earning</th>
+                      <th>Selling Price (Vendor)</th>
+                      <th>GST + Delivery + Handling (Admin)</th>
+                      <th>Customer Paid</th>
+                      <th>Vendor Net</th>
                     </tr>
                   </thead>
                   <tbody>
                     {summary.valid.map((o) => {
-                      const amt = Number(o.grandTotal || o.subtotal || 0);
-                      const comm = calcCommission(amt);
+                      const sellingPrice = getVendorSellingPrice(o);
+                      const adminFees = getAdminCharges(o);
+                      const customerPaid = Number(o.grandTotal || sellingPrice + adminFees);
                       return (
                         <tr key={o._id}>
                           <td>#{o.orderId || o._id.slice(-6)}</td>
                           <td><span className="vd-badge">{o.orderStatus}</span></td>
-                          <td>₹{amt}</td>
-                          <td>₹{comm}</td>
-                          <td><strong>₹{amt - comm}</strong></td>
+                          <td>₹{sellingPrice}</td>
+                          <td>₹{adminFees}</td>
+                          <td>₹{customerPaid}</td>
+                          <td><strong>₹{sellingPrice}</strong></td>
                         </tr>
                       );
                     })}

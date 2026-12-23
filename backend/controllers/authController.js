@@ -299,6 +299,7 @@ if (existingEmail) {
 
         );
 
+        notifyCustomerWelcome(user).catch(() => {});
 
         res.status(201).json({
 
